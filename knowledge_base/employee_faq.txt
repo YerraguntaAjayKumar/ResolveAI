@@ -1,0 +1,7 @@
+Document ID: KB-003
+Title: Employee FAQ
+
+IT support is available from 9 AM to 6 PM.
+Software installation requires manager approval.
+Employees can request software through the IT portal.
+Only administrators can modify the knowledge base.

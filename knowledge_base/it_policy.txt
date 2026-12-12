@@ -1,0 +1,7 @@
+Document ID: KB-001
+Title: Employee IT Policy
+
+Employees must reset their passwords every 90 days.
+Passwords must contain at least 12 characters.
+Employees can reset passwords through the employee portal.
+Multi-factor authentication is mandatory.
