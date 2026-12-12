@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-dotenv
+google-genai
+sentence-transformers
+chromadb
+langchain-text-splitters
+pypdf
+python-multipart
+PyJWT
+pwdlib[argon2]
