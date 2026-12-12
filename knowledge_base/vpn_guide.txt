@@ -1,0 +1,8 @@
+Document ID: KB-002
+Title: VPN Troubleshooting Guide
+
+Verify your internet connection.
+Restart the VPN client.
+Check your username and password.
+Complete multi-factor authentication.
+Contact network support if the issue continues.
