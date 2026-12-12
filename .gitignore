@@ -32,3 +32,5 @@ data/
 # Operating system
 .DS_Store
 Thumbs.db
+
+test-results.xml
