@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 
 from pathlib import Path
 
@@ -20,7 +20,8 @@ from rag_service.retrieval import retrieve_answer
 from rag_service.vector_store import (
     add_document,
     list_documents,
-    delete_document
+    delete_document,
+    get_collection
 )
 
 from rag_service.dependencies import (
@@ -164,3 +165,25 @@ def remove_document(
     return {
         "message": "Document deleted"
     }
+
+
+
+@app.get("/ready")
+def readiness():
+    try:
+        collection = get_collection()
+        count = collection.count()
+
+        return {
+            "status": "ready",
+            "vector_store": "connected",
+            "indexed_chunks": count
+        }
+
+    except Exception:
+        logger.exception("Vector store readiness check failed")
+        raise HTTPException(
+            status_code=503,
+            detail="Vector store unavailable"
+        )
+
