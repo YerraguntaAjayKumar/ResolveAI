@@ -1,3 +1,5 @@
+﻿name: resolveai
+
 services:
   auth:
     build:
@@ -11,6 +13,12 @@ services:
       DATABASE_PATH: /app/data/users.db
     volumes:
       - auth_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/ready', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
 
   rag:
@@ -28,6 +36,12 @@ services:
     volumes:
       - rag_data:/app/data
       - model_cache:/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/ready', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
     restart: unless-stopped
 
   frontend:
@@ -40,11 +54,14 @@ services:
       AUTH_SERVICE_URL: http://auth:8001
       RAG_SERVICE_URL: http://rag:8002
     depends_on:
-      - auth
-      - rag
+      auth:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
   auth_data:
   rag_data:
   model_cache:
+
