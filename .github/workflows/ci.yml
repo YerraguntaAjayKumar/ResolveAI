@@ -1,9 +1,9 @@
-name: ResolveAI CI Pipeline
+﻿name: ResolveAI CI Pipeline
 
 on:
   push:
   pull_request:
-    branches: [main]
+    branches: [main, final]
   workflow_dispatch:
 
 permissions:
@@ -52,6 +52,7 @@ jobs:
             --cov=rag_service \
             --cov=frontend \
             --cov-report=term-missing \
+            --cov-fail-under=43 \
             --cov-report=html \
             --junitxml=test-results.xml
 
@@ -91,3 +92,4 @@ jobs:
           tags: resolveai-${{ matrix.service }}:ci
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
