@@ -1,9 +1,10 @@
+﻿import logging
 import sqlite3
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException
 
 from auth_service.database import (
-    init_db, create_user, get_user
+    init_db, create_user, get_user, get_connection
 )
 
 from auth_service.schemas import (
@@ -96,3 +97,32 @@ def profile(current=Depends(get_current_user)):
         )
 
     return user
+
+
+logger = logging.getLogger(__name__)
+
+
+@app.get("/ready")
+def readiness():
+    conn = None
+
+    try:
+        conn = get_connection()
+        conn.execute("SELECT id FROM users LIMIT 1").fetchone()
+
+        return {
+            "status": "ready",
+            "database": "connected"
+        }
+
+    except Exception:
+        logger.exception("Database readiness check failed")
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
+
+    finally:
+        if conn is not None:
+            conn.close()
+
